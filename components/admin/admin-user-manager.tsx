@@ -5,11 +5,24 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Doc, Id } from "@/convex/_generated/dataModel";
+import { Id } from "@/convex/_generated/dataModel";
+
+type AdminUser = {
+  _id: Id<"users">;
+  email: string;
+  username?: string | null;
+  role: "user" | "pro" | "admin";
+  plan: "free" | "pro" | "enterprise";
+  subscriptionStatus?: string | null;
+  subscriptionPlan?: "free" | "pro" | "enterprise";
+  walletBalance?: number;
+  usedPriceIds?: string[];
+  createdAt: number;
+};
 
 export function AdminUserManager() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedUser, setSelectedUser] = useState<Doc<"users"> | null>(null);
+  const [selectedUser, setSelectedUser] = useState<AdminUser | null>(null);
   const [selectedRole, setSelectedRole] = useState<"user" | "pro" | "admin">("user");
   const [selectedPlan, setSelectedPlan] = useState<"free" | "pro" | "enterprise">("free");
 
@@ -21,7 +34,7 @@ export function AdminUserManager() {
 
   const users = searchQuery.length > 0 ? searchResults : allUsers;
 
-  const handleSelectUser = (user: Doc<"users">) => {
+  const handleSelectUser = (user: AdminUser) => {
     setSelectedUser(user);
     setSelectedRole(user.role);
     setSelectedPlan(user.plan);
@@ -134,7 +147,7 @@ export function AdminUserManager() {
                   {(["user", "pro", "admin"] as const).map((role) => (
                     <Button
                       key={role}
-                      variant={selectedRole === role ? "default" : "outline"}
+                      variant={selectedRole === role ? "default" : "secondary"}
                       size="sm"
                       onClick={() => handleUpdateRole(selectedUser._id, role)}
                       className={
@@ -156,7 +169,7 @@ export function AdminUserManager() {
                   {(["free", "pro", "enterprise"] as const).map((plan) => (
                     <Button
                       key={plan}
-                      variant={selectedPlan === plan ? "default" : "outline"}
+                      variant={selectedPlan === plan ? "default" : "secondary"}
                       size="sm"
                       onClick={() => handleUpdatePlan(selectedUser._id, plan)}
                       className={

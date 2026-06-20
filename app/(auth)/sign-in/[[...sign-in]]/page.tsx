@@ -1,5 +1,6 @@
 import { SignIn } from "@clerk/nextjs";
 import Link from "next/link";
+import type { Route } from "next";
 
 export default function Page() {
   return (
@@ -15,7 +16,7 @@ export default function Page() {
         <div className="text-sm text-gray-600">
           Admin?{" "}
           <Link
-            href="/admin-sign-in"
+            href={"/admin-sign-in" as Route}
             className="text-[#C0A47B] hover:text-[#a88d65] font-medium"
           >
             Sign in to admin portal

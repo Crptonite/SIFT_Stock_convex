@@ -3,7 +3,6 @@
   "framework": "nextjs",
   "buildCommand": "pnpm run build",
   "installCommand": "pnpm install",
-  "outputDirectory": ".next",
   "regions": ["sin1"],
   "functions": {
     "app/api/moomoo/status/route.ts": { "maxDuration": 10 },

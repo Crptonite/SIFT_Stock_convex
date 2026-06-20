@@ -3,7 +3,7 @@ import { readdir } from "fs/promises";
 import { join } from "path";
 
 export async function loadCommands(client: Client) {
-  const commands = new Collection();
+  const commands = new Collection<string, any>();
   const commandsPath = join(process.cwd(), "app", "discord", "commands");
 
   try {

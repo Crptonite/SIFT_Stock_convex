@@ -214,7 +214,7 @@ export function DiscordWebhookManager() {
                   </button>
                   <Button
                     onClick={() => handleDeleteWebhook(webhook._id)}
-                    variant="outline"
+                    variant="ghost"
                     size="sm"
                     className="border-red-300 text-red-700 hover:bg-red-50"
                   >

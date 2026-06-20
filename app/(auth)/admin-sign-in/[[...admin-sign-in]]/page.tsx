@@ -73,7 +73,7 @@ export default function AdminSignInPage() {
                   headerSubtitle: "text-gray-500"
                 }
               }}
-              afterSignInUrl="/admin"
+              fallbackRedirectUrl="/admin"
             />
           </div>
         </div>

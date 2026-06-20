@@ -33,9 +33,7 @@ export async function GET() {
       await convex.mutation(api.users.upsertUser, {
         clerkId: userId,
         email: clerkUser.emailAddresses[0]?.emailAddress ?? `${userId}@unknown.local`,
-        username: clerkUser.username ?? clerkUser.firstName ?? undefined,
-        role: "user",
-        plan: "free"
+        username: clerkUser.username ?? clerkUser.firstName ?? undefined
       });
 
       appUser = await convex.query(api.users.getCurrentUserByClerkId, {

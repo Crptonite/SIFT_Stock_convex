@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { ConvexHttpClient } from "convex/browser";
+import type { Route } from "next";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -13,7 +14,7 @@ export default async function ProLayout({ children }: { children: ReactNode }) {
   const { userId } = await auth();
 
   if (!userId) {
-    redirect("/sign-in");
+    redirect("/sign-in" as Route);
   }
 
   const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
@@ -27,7 +28,7 @@ export default async function ProLayout({ children }: { children: ReactNode }) {
   });
 
   if (!user || user.plan === "free") {
-    redirect("/billing?upgrade=required");
+    redirect("/billing?upgrade=required" as Route);
   }
 
   return <>{children}</>;

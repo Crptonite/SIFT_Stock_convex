@@ -382,8 +382,7 @@ export const saveDiscordWebhook = mutation({
       webhookUrl: args.webhookUrl,
       webhookName: args.webhookName || "Market Summary",
       enabled: args.enabled,
-      createdAt: Date.now(),
-      lastSentAt: null
+      createdAt: Date.now()
     });
 
     await ctx.db.insert("adminLogs", {
