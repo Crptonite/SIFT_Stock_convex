@@ -1,0 +1,34 @@
+import { auth } from "@clerk/nextjs/server";
+import { ConvexHttpClient } from "convex/browser";
+import { redirect } from "next/navigation";
+import type { ReactNode } from "react";
+
+import { api } from "@/convex/_generated/api";
+
+/**
+ * Pro-plan gate for all routes under app/(pro)/.
+ * Free-tier users are redirected to /billing with an upgrade prompt.
+ */
+export default async function ProLayout({ children }: { children: ReactNode }) {
+  const { userId } = await auth();
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
+  const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+  if (!convexUrl) {
+    throw new Error("NEXT_PUBLIC_CONVEX_URL is not configured.");
+  }
+
+  const convex = new ConvexHttpClient(convexUrl);
+  const user = await convex.query(api.users.getCurrentUserByClerkId, {
+    clerkId: userId
+  });
+
+  if (!user || user.plan === "free") {
+    redirect("/billing?upgrade=required");
+  }
+
+  return <>{children}</>;
+}
