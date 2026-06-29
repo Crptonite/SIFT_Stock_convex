@@ -4,6 +4,8 @@ export type NavigationItem = {
   href: string;
   label: string;
   badge?: string;
+  icon?: string;
+  section?: string;
 };
 
 export type Metric = {

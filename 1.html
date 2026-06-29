@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTELLIGENCE COMMAND CENTER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050814;
+    color:white;
+    font-family:'Orbitron',sans-serif;
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 30%,rgba(0,255,255,.15),transparent 25%),
+    radial-gradient(circle at 80% 70%,rgba(0,255,170,.15),transparent 25%);
+    z-index:-1;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:300px 1fr 350px;
+    grid-template-rows:90px 1fr;
+    height:100vh;
+    gap:15px;
+    padding:15px;
+}
+
+.glass{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,255,255,.08);
+}
+
+.header{
+    grid-column:1/4;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#00ffff;
+    letter-spacing:2px;
+}
+
+.status{
+    display:flex;
+    gap:15px;
+}
+
+.badge{
+    padding:10px 15px;
+    border-radius:30px;
+    background:rgba(0,255,255,.1);
+    color:#00ffff;
+}
+
+.sidebar{
+    padding:20px;
+}
+
+.sidebar h2{
+    margin-bottom:15px;
+    color:#00ffff;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu button{
+    padding:15px;
+    background:rgba(255,255,255,.05);
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.menu button:hover{
+    background:rgba(0,255,255,.2);
+    transform:translateX(5px);
+}
+
+.main{
+    display:grid;
+    grid-template-rows:1fr 250px;
+    gap:15px;
+}
+
+.map{
+    position:relative;
+    overflow:hidden;
+}
+
+.map img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.4;
+}
+
+.scanline{
+    position:absolute;
+    width:100%;
+    height:3px;
+    background:#00ffff;
+    animation:scan 4s linear infinite;
+}
+
+@keyframes scan{
+    from{top:-10px;}
+    to{top:100%;}
+}
+
+.threat{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:red;
+    border-radius:50%;
+    box-shadow:0 0 20px red;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.5);}
+    100%{transform:scale(1);}
+}
+
+.bottom-panels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.panel{
+    padding:20px;
+}
+
+.panel h3{
+    color:#00ffff;
+    margin-bottom:15px;
+}
+
+.right{
+    display:grid;
+    grid-template-rows:300px 1fr;
+    gap:15px;
+}
+
+.ai-box{
+    padding:20px;
+}
+
+.ai-box h2{
+    color:#00ffff;
+    margin-bottom:20px;
+}
+
+.analysis{
+    line-height:1.8;
+    color:#ddd;
+}
+
+.reports{
+    padding:20px;
+}
+
+.report{
+    padding:15px;
+    margin-bottom:10px;
+    border-left:4px solid cyan;
+    background:rgba(255,255,255,.03);
+}
+
+.security{
+    position:absolute;
+    bottom:20px;
+    right:20px;
+    color:#00ff88;
+    font-size:12px;
+}
+
+.typing{
+    border-right:2px solid cyan;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:
+    typing 5s steps(60,end) forwards,
+    blink .8s infinite;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:100%}
+}
+
+@keyframes blink{
+    50%{border-color:transparent}
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+<div class="header glass">
+<div class="logo">INTELLIGENCE COMMAND CENTER</div>
+
+<div class="status">
+<div class="badge">LEVEL 5 CLEARANCE</div>
+<div class="badge">SATELLITES: 27</div>
+<div class="badge">THREATS: 12</div>
+</div>
+</div>
+
+<div class="sidebar glass">
+<h2>MISSION CONTROL</h2>
+
+<div class="menu">
+<button>Dashboard</button>
+<button>Threat Analysis</button>
+<button>Classified Reports</button>
+<button>Satellite Feed</button>
+<button>Cyber Defense</button>
+<button>AI Predictions</button>
+<button>Global Monitoring</button>
+</div>
+</div>
+
+<div class="main">
+
+<div class="map glass">
+
+<img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1200" />
+
+<div class="scanline"></div>
+
+<div class="threat" style="top:30%;left:60%;"></div>
+<div class="threat" style="top:55%;left:40%;"></div>
+<div class="threat" style="top:70%;left:75%;"></div>
+
+<div class="security">
+SECURE GLOBAL TRACKING ACTIVE
+</div>
+
+</div>
+
+<div class="bottom-panels">
+
+<div class="panel glass">
+<h3>ACTIVE OPERATIONS</h3>
+
+<p>✓ Operation Sentinel</p>
+<p>✓ Cyber Shield</p>
+<p>✓ Eagle Watch</p>
+<p>✓ Deep Horizon</p>
+
+</div>
+
+<div class="panel glass">
+<h3>THREAT MATRIX</h3>
+
+<p>North America: LOW</p>
+<p>Europe: MODERATE</p>
+<p>Asia: HIGH</p>
+<p>Middle East: CRITICAL</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="ai-box glass">
+
+<h2>AI ANALYSIS ENGINE</h2>
+
+<div class="analysis typing">
+Predictive analysis indicates elevated cyber activity across monitored networks.
+Risk score increased by 14%.
+Recommended action: Activate enhanced monitoring protocols.
+</div>
+
+</div>
+
+<div class="reports glass">
+
+<h2 style="color:#00ffff;margin-bottom:15px;">
+CLASSIFIED REPORTS
+</h2>
+
+<div class="report">
+FILE-001 : Cyber Threat Escalation
+</div>
+
+<div class="report">
+FILE-002 : Satellite Surveillance
+</div>
+
+<div class="report">
+FILE-003 : AI Risk Assessment
+</div>
+
+<div class="report">
+FILE-004 : Global Intelligence Brief
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

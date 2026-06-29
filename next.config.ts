@@ -43,9 +43,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  experimental: {
-    typedRoutes: true
-  },
+  typedRoutes: true,
+  devIndicators: false,
   async headers() {
     return [
       {
