@@ -11,6 +11,7 @@
 import type * as admin from "../admin.js";
 import type * as ai from "../ai.js";
 import type * as aiChat from "../aiChat.js";
+import type * as aiProjects from "../aiProjects.js";
 import type * as billing from "../billing.js";
 import type * as http from "../http.js";
 import type * as market from "../market.js";
@@ -32,6 +33,7 @@ declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   ai: typeof ai;
   aiChat: typeof aiChat;
+  aiProjects: typeof aiProjects;
   billing: typeof billing;
   http: typeof http;
   market: typeof market;

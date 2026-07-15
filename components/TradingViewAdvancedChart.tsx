@@ -1,31 +1,41 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
-import { useTradingViewAdvancedChart } from "../app/hooks/useTradingViewAdvancedChart";
+import { useTradingViewAdvancedChart } from "@/app/hooks/useTradingViewAdvancedChart";
 
 interface Props {
   symbol: string;
+  interval?: string;
+  theme?: "dark" | "light";
+  height?: number;
+  allowSymbolChange?: boolean;
+  studies?: string[];
 }
 
 export default function TradingViewAdvancedChart({
   symbol,
+  interval = "D",
+  theme = "dark",
+  height = 500,
+  allowSymbolChange = true,
+  studies = ["RSI@tv-basicstudies", "MACD@tv-basicstudies"],
 }: Props) {
-  const ref = useTradingViewAdvancedChart(symbol);
+  const containerRef = useTradingViewAdvancedChart({
+    symbol,
+    interval,
+    theme,
+    allowSymbolChange,
+    studies,
+  });
 
   return (
-    <Card className="h-[500px] p-4">
-      <p className="text-xs uppercase tracking-[0.3em] text-zinc-500">
-        TradingView
-      </p>
-
-      <h2 className="mt-2 text-2xl font-semibold">
-        {symbol}
-      </h2>
-
+    <div
+      className="tradingview-widget-container w-full overflow-hidden rounded-xl"
+      style={{ height }}
+    >
       <div
-        ref={ref}
-        className="mt-4 h-[420px] w-full rounded-xl overflow-hidden"
+        ref={containerRef}
+        className="tradingview-widget-container__widget h-full w-full"
       />
-    </Card>
+    </div>
   );
 }

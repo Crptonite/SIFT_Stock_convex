@@ -366,6 +366,30 @@ export function MoomooDesk() {
         </div>
       </Card>
 
+      {/* ── Offline setup guide ───────────────────────────────────────────── */}
+      {openDStatus && !isReachable && (
+        <Card className="border-amber-400/20 bg-amber-400/5">
+          <div className="flex gap-4">
+            <WifiOff className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" />
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-amber-300">OpenD gateway is not running</p>
+              <p className="text-xs text-zinc-400 leading-5">
+                SIFT connects to <strong className="text-zinc-200">Moomoo OpenD</strong> — a local server that must be installed and running on your machine.
+              </p>
+              <ol className="text-xs text-zinc-400 space-y-1 list-decimal list-inside leading-5">
+                <li>Download <a href="https://www.moomoo.com/openapi" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline underline-offset-2">OpenD from moomoo.com/openapi</a></li>
+                <li>Install and launch it — it starts on <code className="text-zinc-300 bg-white/8 px-1 rounded">127.0.0.1:11111</code> by default</li>
+                <li>Log in with your Moomoo account inside OpenD</li>
+                <li>Click <strong className="text-zinc-200">Check OpenD</strong> above — status will flip to Online</li>
+              </ol>
+              <p className="text-xs text-zinc-500">
+                <strong className="text-amber-300">SIMULATE</strong> mode uses paper trading — no real money, but OpenD still needs to be running.
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
+
       {/* ── Quote + Order row ──────────────────────────────────────────────── */}
       <div className="grid gap-4 lg:grid-cols-2">
 

@@ -25,6 +25,7 @@ export const dashboardNav: NavigationItem[] = [
   // Account
   { href: "/settings",   label: "Settings",     icon: "Settings",        section: "Account" },
   { href: "/billing",    label: "Billing",      icon: "CreditCard",      section: "Account" },
+  
 ];
 
 export const adminNav: NavigationItem[] = [

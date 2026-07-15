@@ -1,31 +1,64 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
-import TradingViewAdvancedChart from "@/components/TradingViewAdvancedChart";
+import { useEffect, useRef } from "react";
 
-type LiveChartProps = {
+interface LiveChartProps {
   symbol: string;
-};
+}
 
 export function LiveChart({ symbol }: LiveChartProps) {
-  // If the symbol doesn't include an exchange, assume NASDAQ.
-  const tradingViewSymbol = symbol.includes(":")
-    ? symbol
-    : `NASDAQ:${symbol.toUpperCase()}`;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const tvSymbol = symbol.includes(":") ? symbol : `NASDAQ:${symbol.toUpperCase()}`;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || typeof window === "undefined") return;
+
+    container.innerHTML = "";
+
+    const widgetDiv = document.createElement("div");
+    widgetDiv.className = "tradingview-widget-container__widget";
+    widgetDiv.style.height = "100%";
+    widgetDiv.style.width = "100%";
+    container.appendChild(widgetDiv);
+
+    const script = document.createElement("script");
+    script.src =
+      "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.type = "text/javascript";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      autosize: true,
+      symbol: tvSymbol,
+      interval: "D",
+      timezone: "Asia/Singapore",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      allow_symbol_change: true,
+      calendar: false,
+      hide_top_toolbar: false,
+      hide_side_toolbar: false,
+      withdateranges: true,
+      save_image: true,
+      backgroundColor: "rgba(15,15,15,1)",
+      gridColor: "rgba(255,255,255,0.04)",
+      studies: ["RSI@tv-basicstudies", "MACD@tv-basicstudies", "Volume@tv-basicstudies"],
+      support_host: "https://www.tradingview.com",
+    });
+    container.appendChild(script);
+
+    return () => {
+      container.innerHTML = "";
+    };
+  }, [tvSymbol]);
 
   return (
-    <Card className="min-h-[520px]">
-      <p className="text-xs uppercase tracking-[0.3em] text-zinc-500">
-        Live Chart
-      </p>
-
-      <h2 className="mt-3 text-2xl font-semibold text-white">
-        {tradingViewSymbol}
-      </h2>
-
-      <div className="mt-6 h-[430px]">
-        <TradingViewAdvancedChart symbol={tradingViewSymbol} />
-      </div>
-    </Card>
+    <div
+      ref={containerRef}
+      className="tradingview-widget-container w-full rounded-xl overflow-hidden"
+      style={{ height: "calc(100vh - 220px)", minHeight: 560 }}
+    />
   );
 }

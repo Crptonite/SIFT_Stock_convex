@@ -154,7 +154,7 @@ export function AppSidebar({ admin = false }: AppSidebarProps) {
           "flex items-center gap-2.5 rounded-xl px-2.5 py-2",
           collapsed && "justify-center px-0"
         )}>
-          <UserButton afterSignOutUrl="/" />
+          <UserButton />
           {!collapsed && user && (
             <div className="min-w-0">
               <p className="truncate text-xs font-medium text-zinc-200">

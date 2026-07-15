@@ -2,60 +2,60 @@
 
 import { useEffect, useRef } from "react";
 
-declare global {
-  interface Window {
-    TradingView: any;
+export function useTradingViewAdvancedChart(
+  symbol: string,
+  options?: {
+    interval?: string;
+    theme?: "dark" | "light";
+    allowSymbolChange?: boolean;
+    studies?: string[];
   }
-}
+) {
+  const {
+    interval = "D",
+    theme = "dark",
+    allowSymbolChange = true,
+    studies = ["RSI@tv-basicstudies", "MACD@tv-basicstudies"],
+  } = options ?? {};
 
-export function useTradingViewAdvancedChart(symbol: string) {
-  const container = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!container.current) return;
+    if (typeof window === "undefined" || !containerRef.current) return;
 
-    container.current.innerHTML = "";
+    const container = containerRef.current;
+    container.innerHTML = "";
 
-    const createWidget = () => {
-      if (!window.TradingView) return;
+    // __widget div must exist before the script runs
+    const widgetDiv = document.createElement("div");
+    widgetDiv.className = "tradingview-widget-container__widget";
+    widgetDiv.style.height = "100%";
+    widgetDiv.style.width = "100%";
+    container.appendChild(widgetDiv);
 
-      new window.TradingView.widget({
-        autosize: true,
-        symbol,
-        interval: "15",
-        timezone: "Etc/UTC",
-        theme: "dark",
-        style: "1",
-        locale: "en",
-        enable_publishing: false,
-        allow_symbol_change: false,
-        hide_top_toolbar: false,
-        hide_legend: false,
-        save_image: false,
-        studies: [],
-        container: container.current,
-      });
-    };
+    const script = document.createElement("script");
+    script.src =
+      "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.type = "text/javascript";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      autosize: true,
+      symbol,
+      interval,
+      timezone: "Asia/Singapore",
+      theme,
+      style: "1",
+      locale: "en",
+      allow_symbol_change: allowSymbolChange,
+      hide_top_toolbar: false,
+      hide_side_toolbar: false,
+      save_image: false,
+      studies,
+    });
+    container.appendChild(script);
 
-    if (!window.TradingView) {
-      const script = document.createElement("script");
+    return () => { container.innerHTML = ""; };
+  }, [symbol, interval, theme, allowSymbolChange, studies]);
 
-      script.src =
-        "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-
-      script.async = true;
-
-      script.onload = createWidget;
-
-      document.body.appendChild(script);
-
-      return () => {
-        document.body.removeChild(script);
-      };
-    }
-
-    createWidget();
-  }, [symbol]);
-
-  return container;
+  return containerRef;
 }

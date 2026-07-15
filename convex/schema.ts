@@ -136,8 +136,17 @@ export default defineSchema({
     ),
     createdAt: v.optional(v.number())
   }).index("by_user", ["userId"]),
+  aiProjects: defineTable({
+    userId: v.id("users"),
+    name: v.string(),
+    description: v.optional(v.string()),
+    color: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.optional(v.number()),
+  }).index("by_user", ["userId"]),
   aiConversations: defineTable({
     userId: v.id("users"),
+    projectId: v.optional(v.id("aiProjects")),
     title: v.string(),
     status: v.union(v.literal("active"), v.literal("archived"), v.literal("deleted")),
     pinned: v.boolean(),
